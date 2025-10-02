@@ -1,0 +1,346 @@
+﻿namespace ControleClientes
+{
+    partial class ClienteForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            label1 = new Label();
+            tcCliente = new TabControl();
+            tpClienteConsulta = new TabPage();
+            GridVisualizar = new DataGridView();
+            colId = new DataGridViewTextBoxColumn();
+            colNome = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
+            pnlAcoes = new Panel();
+            btnNovo = new Button();
+            btnVisualisar = new Button();
+            pnlPequisar = new Panel();
+            btnPesquisar = new Button();
+            txtPesquisar = new TextBox();
+            tpClienteCadastro = new TabPage();
+            pnlFerramentas = new Panel();
+            btnCancelar = new Button();
+            btnExcluir = new Button();
+            btnSalvar = new Button();
+            txtEmail = new TextBox();
+            lblEmail = new Label();
+            txtNome = new TextBox();
+            lblNome = new Label();
+            tcCliente.SuspendLayout();
+            tpClienteConsulta.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)GridVisualizar).BeginInit();
+            pnlAcoes.SuspendLayout();
+            pnlPequisar.SuspendLayout();
+            tpClienteCadastro.SuspendLayout();
+            pnlFerramentas.SuspendLayout();
+            SuspendLayout();
+            // 
+            // label1
+            // 
+            label1.Location = new Point(0, 0);
+            label1.Name = "label1";
+            label1.Size = new Size(100, 23);
+            label1.TabIndex = 0;
+            // 
+            // tcCliente
+            // 
+            tcCliente.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            tcCliente.Appearance = TabAppearance.Buttons;
+            tcCliente.Controls.Add(tpClienteConsulta);
+            tcCliente.Controls.Add(tpClienteCadastro);
+            tcCliente.Location = new Point(-4, -27);
+            tcCliente.Name = "tcCliente";
+            tcCliente.SelectedIndex = 0;
+            tcCliente.Size = new Size(666, 390);
+            tcCliente.TabIndex = 3;
+            tcCliente.TabStop = false;
+            // 
+            // tpClienteConsulta
+            // 
+            tpClienteConsulta.Controls.Add(GridVisualizar);
+            tpClienteConsulta.Controls.Add(pnlAcoes);
+            tpClienteConsulta.Controls.Add(pnlPequisar);
+            tpClienteConsulta.Location = new Point(4, 27);
+            tpClienteConsulta.Name = "tpClienteConsulta";
+            tpClienteConsulta.Padding = new Padding(3);
+            tpClienteConsulta.Size = new Size(658, 359);
+            tpClienteConsulta.TabIndex = 0;
+            tpClienteConsulta.Text = "Consulta";
+            tpClienteConsulta.UseVisualStyleBackColor = true;
+            // 
+            // GridVisualizar
+            // 
+            GridVisualizar.AllowUserToAddRows = false;
+            GridVisualizar.AllowUserToOrderColumns = true;
+            GridVisualizar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            GridVisualizar.Columns.AddRange(new DataGridViewColumn[] { colId, colNome, colEmail });
+            GridVisualizar.Dock = DockStyle.Fill;
+            GridVisualizar.Location = new Point(3, 35);
+            GridVisualizar.Name = "GridVisualizar";
+            GridVisualizar.Size = new Size(652, 287);
+            GridVisualizar.TabIndex = 3;
+            GridVisualizar.CellContentClick += dataGridView1_CellContentClick;
+            // 
+            // colId
+            // 
+            colId.HeaderText = "ID";
+            colId.Name = "colId";
+            colId.Width = 50;
+            // 
+            // colNome
+            // 
+            colNome.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colNome.HeaderText = "Nome";
+            colNome.Name = "colNome";
+            // 
+            // colEmail
+            // 
+            colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEmail.HeaderText = "E-mail";
+            colEmail.Name = "colEmail";
+            // 
+            // pnlAcoes
+            // 
+            pnlAcoes.Controls.Add(btnNovo);
+            pnlAcoes.Controls.Add(btnVisualisar);
+            pnlAcoes.Dock = DockStyle.Bottom;
+            pnlAcoes.Location = new Point(3, 322);
+            pnlAcoes.Name = "pnlAcoes";
+            pnlAcoes.Size = new Size(652, 34);
+            pnlAcoes.TabIndex = 2;
+            // 
+            // btnNovo
+            // 
+            btnNovo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnNovo.Image = Properties.Resources.registro;
+            btnNovo.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNovo.Location = new Point(443, 3);
+            btnNovo.Name = "btnNovo";
+            btnNovo.Size = new Size(100, 26);
+            btnNovo.TabIndex = 3;
+            btnNovo.Text = "&Novo";
+            btnNovo.UseVisualStyleBackColor = true;
+            btnNovo.Click += btnNovo_Click;
+            // 
+            // btnVisualisar
+            // 
+            btnVisualisar.Anchor = AnchorStyles.Right;
+            btnVisualisar.Image = Properties.Resources.visualizar;
+            btnVisualisar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnVisualisar.Location = new Point(549, 3);
+            btnVisualisar.Name = "btnVisualisar";
+            btnVisualisar.Size = new Size(100, 26);
+            btnVisualisar.TabIndex = 4;
+            btnVisualisar.Text = "&Visualizar";
+            btnVisualisar.UseVisualStyleBackColor = true;
+            btnVisualisar.Click += btnVisualisar_Click;
+            // 
+            // pnlPequisar
+            // 
+            pnlPequisar.BorderStyle = BorderStyle.FixedSingle;
+            pnlPequisar.Controls.Add(btnPesquisar);
+            pnlPequisar.Controls.Add(txtPesquisar);
+            pnlPequisar.Dock = DockStyle.Top;
+            pnlPequisar.Location = new Point(3, 3);
+            pnlPequisar.Name = "pnlPequisar";
+            pnlPequisar.Size = new Size(652, 32);
+            pnlPequisar.TabIndex = 1;
+            // 
+            // btnPesquisar
+            // 
+            btnPesquisar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnPesquisar.Image = Properties.Resources.arquivo_de_documento;
+            btnPesquisar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnPesquisar.Location = new Point(544, 2);
+            btnPesquisar.Name = "btnPesquisar";
+            btnPesquisar.Size = new Size(98, 27);
+            btnPesquisar.TabIndex = 1;
+            btnPesquisar.Text = "&Pesquisar";
+            btnPesquisar.UseVisualStyleBackColor = true;
+            btnPesquisar.Click += btnPesquisar_Click;
+            // 
+            // txtPesquisar
+            // 
+            txtPesquisar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtPesquisar.ForeColor = SystemColors.ScrollBar;
+            txtPesquisar.Location = new Point(3, 5);
+            txtPesquisar.Name = "txtPesquisar";
+            txtPesquisar.PlaceholderText = "Pesquisar por nome";
+            txtPesquisar.Size = new Size(538, 23);
+            txtPesquisar.TabIndex = 0;
+            txtPesquisar.TextAlign = HorizontalAlignment.Center;
+            // 
+            // tpClienteCadastro
+            // 
+            tpClienteCadastro.Controls.Add(pnlFerramentas);
+            tpClienteCadastro.Controls.Add(txtEmail);
+            tpClienteCadastro.Controls.Add(lblEmail);
+            tpClienteCadastro.Controls.Add(txtNome);
+            tpClienteCadastro.Controls.Add(lblNome);
+            tpClienteCadastro.Location = new Point(4, 27);
+            tpClienteCadastro.Name = "tpClienteCadastro";
+            tpClienteCadastro.Padding = new Padding(3);
+            tpClienteCadastro.Size = new Size(658, 359);
+            tpClienteCadastro.TabIndex = 1;
+            tpClienteCadastro.Text = "Cadastro";
+            tpClienteCadastro.UseVisualStyleBackColor = true;
+            // 
+            // pnlFerramentas
+            // 
+            pnlFerramentas.Controls.Add(btnCancelar);
+            pnlFerramentas.Controls.Add(btnExcluir);
+            pnlFerramentas.Controls.Add(btnSalvar);
+            pnlFerramentas.Dock = DockStyle.Bottom;
+            pnlFerramentas.Location = new Point(3, 311);
+            pnlFerramentas.Name = "pnlFerramentas";
+            pnlFerramentas.Size = new Size(652, 45);
+            pnlFerramentas.TabIndex = 7;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Anchor = AnchorStyles.Right;
+            btnCancelar.Image = Properties.Resources.multiply;
+            btnCancelar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnCancelar.Location = new Point(557, 11);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(90, 31);
+            btnCancelar.TabIndex = 6;
+            btnCancelar.Text = "&Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
+            btnCancelar.Click += btnCancelar_Click;
+            // 
+            // btnExcluir
+            // 
+            btnExcluir.Image = Properties.Resources.bin;
+            btnExcluir.ImageAlign = ContentAlignment.MiddleLeft;
+            btnExcluir.Location = new Point(15, 11);
+            btnExcluir.Name = "btnExcluir";
+            btnExcluir.Size = new Size(90, 31);
+            btnExcluir.TabIndex = 4;
+            btnExcluir.Text = "&Excluir";
+            btnExcluir.UseVisualStyleBackColor = true;
+            btnExcluir.Click += btnExcluir_Click;
+            // 
+            // btnSalvar
+            // 
+            btnSalvar.Anchor = AnchorStyles.Right;
+            btnSalvar.Image = Properties.Resources.diskette;
+            btnSalvar.ImageAlign = ContentAlignment.MiddleLeft;
+            btnSalvar.Location = new Point(445, 11);
+            btnSalvar.Name = "btnSalvar";
+            btnSalvar.Size = new Size(90, 31);
+            btnSalvar.TabIndex = 5;
+            btnSalvar.Text = "&Salvar";
+            btnSalvar.UseVisualStyleBackColor = true;
+            btnSalvar.Click += btnSalvar_Click;
+            // 
+            // txtEmail
+            // 
+            txtEmail.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtEmail.Location = new Point(51, 123);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(429, 23);
+            txtEmail.TabIndex = 3;
+            // 
+            // lblEmail
+            // 
+            lblEmail.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            lblEmail.AutoSize = true;
+            lblEmail.Location = new Point(51, 105);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(41, 15);
+            lblEmail.TabIndex = 2;
+            lblEmail.Text = "E-mail";
+            // 
+            // txtNome
+            // 
+            txtNome.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            txtNome.Location = new Point(51, 62);
+            txtNome.Name = "txtNome";
+            txtNome.Size = new Size(429, 23);
+            txtNome.TabIndex = 1;
+            // 
+            // lblNome
+            // 
+            lblNome.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            lblNome.AutoSize = true;
+            lblNome.Location = new Point(51, 44);
+            lblNome.Name = "lblNome";
+            lblNome.Size = new Size(40, 15);
+            lblNome.TabIndex = 0;
+            lblNome.Text = "Nome";
+            // 
+            // ClienteForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.ActiveBorder;
+            ClientSize = new Size(662, 365);
+            Controls.Add(tcCliente);
+            Controls.Add(label1);
+            Name = "ClienteForm";
+            Text = "Cliente";
+            tcCliente.ResumeLayout(false);
+            tpClienteConsulta.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)GridVisualizar).EndInit();
+            pnlAcoes.ResumeLayout(false);
+            pnlPequisar.ResumeLayout(false);
+            pnlPequisar.PerformLayout();
+            tpClienteCadastro.ResumeLayout(false);
+            tpClienteCadastro.PerformLayout();
+            pnlFerramentas.ResumeLayout(false);
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private Label label1;
+        private Button button1;
+        private Button button2;
+        private TabControl tcCliente;
+        private TabPage tpClienteConsulta;
+        private TabPage tpClienteCadastro;
+        private TextBox txtEmail;
+        private Label lblEmail;
+        private TextBox txtNome;
+        private Label lblNome;
+        private Button btnCancelar;
+        private Button btnSalvar;
+        private Button btnExcluir;
+        private DataGridView GridVisualizar;
+        private Button btnVisualisar;
+        private Button btnPesquisar;
+        private Button btnNovo;
+        private TextBox txtPesquisar;
+        private Panel pnlAcoes;
+        private Panel pnlPequisar;
+        private DataGridViewTextBoxColumn colId;
+        private DataGridViewTextBoxColumn colNome;
+        private DataGridViewTextBoxColumn colEmail;
+        private Panel pnlFerramentas;
+    }
+}
