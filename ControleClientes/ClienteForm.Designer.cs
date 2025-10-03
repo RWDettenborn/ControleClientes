@@ -103,10 +103,10 @@
             GridVisualizar.Name = "GridVisualizar";
             GridVisualizar.Size = new Size(652, 287);
             GridVisualizar.TabIndex = 3;
-            GridVisualizar.CellContentClick += dataGridView1_CellContentClick;
             // 
             // colId
             // 
+            colId.DataPropertyName = "ID";
             colId.HeaderText = "ID";
             colId.Name = "colId";
             colId.Width = 50;
@@ -114,12 +114,14 @@
             // colNome
             // 
             colNome.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colNome.DataPropertyName = "Nome";
             colNome.HeaderText = "Nome";
             colNome.Name = "colNome";
             // 
             // colEmail
             // 
             colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEmail.DataPropertyName = "Email";
             colEmail.HeaderText = "E-mail";
             colEmail.Name = "colEmail";
             // 
@@ -186,7 +188,7 @@
             // txtPesquisar
             // 
             txtPesquisar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtPesquisar.ForeColor = SystemColors.ScrollBar;
+            txtPesquisar.ForeColor = SystemColors.InfoText;
             txtPesquisar.Location = new Point(3, 5);
             txtPesquisar.Name = "txtPesquisar";
             txtPesquisar.PlaceholderText = "Pesquisar por nome";
@@ -338,9 +340,9 @@
         private TextBox txtPesquisar;
         private Panel pnlAcoes;
         private Panel pnlPequisar;
+        private Panel pnlFerramentas;
         private DataGridViewTextBoxColumn colId;
         private DataGridViewTextBoxColumn colNome;
         private DataGridViewTextBoxColumn colEmail;
-        private Panel pnlFerramentas;
     }
 }
