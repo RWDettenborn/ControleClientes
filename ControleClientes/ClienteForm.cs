@@ -16,9 +16,25 @@ namespace ControleClientes
         private readonly ClienteRepository _repository;
         private int? editingId = null;
 
+        List<ItemGenero> itemGeneros = new List<ItemGenero>()
+        {
+            new ItemGenero() { Valor = Genero.Masculino, Descricao = "Masculino" },
+            new ItemGenero() { Valor = Genero.Feminino, Descricao = "Feminino" },
+            new ItemGenero() { Valor = Genero.Outros, Descricao = "Outros" }
+        };
+        private void CarregarGeneros()
+        {
+            cmbGenero.DataSource = itemGeneros;
+            cmbGenero.ValueMember = "Valor";
+            cmbGenero.DisplayMember = "Descricao";
+            cmbGenero.SelectedIndex = -1; // Nenhum item selecionado inicialmente
+        }
         public ClienteForm()
         {
             InitializeComponent();
+
+
+
             _repository = new ClienteRepository();
             AtualizarGrid();
         }

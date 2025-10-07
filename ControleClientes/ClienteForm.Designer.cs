@@ -42,6 +42,8 @@
             btnPesquisar = new Button();
             txtPesquisar = new TextBox();
             tpClienteCadastro = new TabPage();
+            lblGenero = new Label();
+            cmbGenero = new ComboBox();
             pnlFerramentas = new Panel();
             btnCancelar = new Button();
             btnExcluir = new Button();
@@ -198,6 +200,8 @@
             // 
             // tpClienteCadastro
             // 
+            tpClienteCadastro.Controls.Add(lblGenero);
+            tpClienteCadastro.Controls.Add(cmbGenero);
             tpClienteCadastro.Controls.Add(pnlFerramentas);
             tpClienteCadastro.Controls.Add(txtEmail);
             tpClienteCadastro.Controls.Add(lblEmail);
@@ -210,6 +214,23 @@
             tpClienteCadastro.TabIndex = 1;
             tpClienteCadastro.Text = "Cadastro";
             tpClienteCadastro.UseVisualStyleBackColor = true;
+            // 
+            // lblGenero
+            // 
+            lblGenero.AutoSize = true;
+            lblGenero.Location = new Point(52, 159);
+            lblGenero.Name = "lblGenero";
+            lblGenero.Size = new Size(45, 15);
+            lblGenero.TabIndex = 9;
+            lblGenero.Text = "Genero";
+            // 
+            // cmbGenero
+            // 
+            cmbGenero.FormattingEnabled = true;
+            cmbGenero.Location = new Point(51, 177);
+            cmbGenero.Name = "cmbGenero";
+            cmbGenero.Size = new Size(121, 23);
+            cmbGenero.TabIndex = 8;
             // 
             // pnlFerramentas
             // 
@@ -344,5 +365,7 @@
         private DataGridViewTextBoxColumn colId;
         private DataGridViewTextBoxColumn colNome;
         private DataGridViewTextBoxColumn colEmail;
+        private Label lblGenero;
+        private ComboBox cmbGenero;
     }
 }
