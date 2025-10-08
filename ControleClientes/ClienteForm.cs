@@ -123,7 +123,7 @@ namespace ControleClientes
         }
         private void btnSalvar_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Deseja salvar as alterações?", "Clientes", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            if (MessageBox.Show("Deseja salvar as alterações?", "Clientes", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 // Desfazer as alterações feitas
                 if (editingId != null)
@@ -137,10 +137,10 @@ namespace ControleClientes
                         cmbEstadoCivil.SelectedItem = itemEstadoCivil.FirstOrDefault(ec => ec.Valor == clienteExistente.EstadoCivil);
                     }
                 }
-                else
+                /*else
                 {
                     LimparCampos();
-                }
+                }*/
                 ItemGenero genero = (ItemGenero)cmbGenero.SelectedItem;
                 ItemEstadoCivil estadoCivil = (ItemEstadoCivil)cmbEstadoCivil.SelectedItem;
 

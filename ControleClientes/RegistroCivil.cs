@@ -13,7 +13,7 @@ namespace ControleClientes
         Separado,      
         Divorciado,
         Viuvo,
-        UniaoEstavel,
+        UniaoEstavel
     }
 
     public class ItemEstadoCivil
