@@ -33,6 +33,8 @@ namespace ControleClientes
             {
                 clienteExistente.Nome = cliente.Nome;
                 clienteExistente.Email = cliente.Email;
+                clienteExistente.Genero = cliente.Genero;
+                clienteExistente.EstadoCivil = cliente.EstadoCivil;
                 _context.SaveChanges();
             }
         }

@@ -32,9 +32,6 @@
             tcCliente = new TabControl();
             tpClienteConsulta = new TabPage();
             GridVisualizar = new DataGridView();
-            colId = new DataGridViewTextBoxColumn();
-            colNome = new DataGridViewTextBoxColumn();
-            colEmail = new DataGridViewTextBoxColumn();
             pnlAcoes = new Panel();
             btnNovo = new Button();
             btnVisualisar = new Button();
@@ -42,6 +39,8 @@
             btnPesquisar = new Button();
             txtPesquisar = new TextBox();
             tpClienteCadastro = new TabPage();
+            lblEstadoCivil = new Label();
+            cmbEstadoCivil = new ComboBox();
             lblGenero = new Label();
             cmbGenero = new ComboBox();
             pnlFerramentas = new Panel();
@@ -52,6 +51,11 @@
             lblEmail = new Label();
             txtNome = new TextBox();
             lblNome = new Label();
+            colId = new DataGridViewTextBoxColumn();
+            colNome = new DataGridViewTextBoxColumn();
+            colGenero = new DataGridViewTextBoxColumn();
+            colEstadoCivil = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
             tcCliente.SuspendLayout();
             tpClienteConsulta.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)GridVisualizar).BeginInit();
@@ -99,33 +103,12 @@
             GridVisualizar.AllowUserToAddRows = false;
             GridVisualizar.AllowUserToOrderColumns = true;
             GridVisualizar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            GridVisualizar.Columns.AddRange(new DataGridViewColumn[] { colId, colNome, colEmail });
+            GridVisualizar.Columns.AddRange(new DataGridViewColumn[] { colId, colNome, colGenero, colEstadoCivil, colEmail });
             GridVisualizar.Dock = DockStyle.Fill;
             GridVisualizar.Location = new Point(3, 35);
             GridVisualizar.Name = "GridVisualizar";
             GridVisualizar.Size = new Size(652, 287);
-            GridVisualizar.TabIndex = 3;
-            // 
-            // colId
-            // 
-            colId.DataPropertyName = "ID";
-            colId.HeaderText = "ID";
-            colId.Name = "colId";
-            colId.Width = 50;
-            // 
-            // colNome
-            // 
-            colNome.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colNome.DataPropertyName = "Nome";
-            colNome.HeaderText = "Nome";
-            colNome.Name = "colNome";
-            // 
-            // colEmail
-            // 
-            colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colEmail.DataPropertyName = "Email";
-            colEmail.HeaderText = "E-mail";
-            colEmail.Name = "colEmail";
+            GridVisualizar.TabIndex = 1;
             // 
             // pnlAcoes
             // 
@@ -200,6 +183,8 @@
             // 
             // tpClienteCadastro
             // 
+            tpClienteCadastro.Controls.Add(lblEstadoCivil);
+            tpClienteCadastro.Controls.Add(cmbEstadoCivil);
             tpClienteCadastro.Controls.Add(lblGenero);
             tpClienteCadastro.Controls.Add(cmbGenero);
             tpClienteCadastro.Controls.Add(pnlFerramentas);
@@ -215,13 +200,30 @@
             tpClienteCadastro.Text = "Cadastro";
             tpClienteCadastro.UseVisualStyleBackColor = true;
             // 
+            // lblEstadoCivil
+            // 
+            lblEstadoCivil.AutoSize = true;
+            lblEstadoCivil.Location = new Point(51, 219);
+            lblEstadoCivil.Name = "lblEstadoCivil";
+            lblEstadoCivil.Size = new Size(68, 15);
+            lblEstadoCivil.TabIndex = 5;
+            lblEstadoCivil.Text = "Estado Civil";
+            // 
+            // cmbEstadoCivil
+            // 
+            cmbEstadoCivil.FormattingEnabled = true;
+            cmbEstadoCivil.Location = new Point(52, 237);
+            cmbEstadoCivil.Name = "cmbEstadoCivil";
+            cmbEstadoCivil.Size = new Size(121, 23);
+            cmbEstadoCivil.TabIndex = 4;
+            // 
             // lblGenero
             // 
             lblGenero.AutoSize = true;
-            lblGenero.Location = new Point(52, 159);
+            lblGenero.Location = new Point(51, 159);
             lblGenero.Name = "lblGenero";
             lblGenero.Size = new Size(45, 15);
-            lblGenero.TabIndex = 9;
+            lblGenero.TabIndex = 0;
             lblGenero.Text = "Genero";
             // 
             // cmbGenero
@@ -230,7 +232,7 @@
             cmbGenero.Location = new Point(51, 177);
             cmbGenero.Name = "cmbGenero";
             cmbGenero.Size = new Size(121, 23);
-            cmbGenero.TabIndex = 8;
+            cmbGenero.TabIndex = 3;
             // 
             // pnlFerramentas
             // 
@@ -241,7 +243,7 @@
             pnlFerramentas.Location = new Point(3, 311);
             pnlFerramentas.Name = "pnlFerramentas";
             pnlFerramentas.Size = new Size(652, 45);
-            pnlFerramentas.TabIndex = 7;
+            pnlFerramentas.TabIndex = 0;
             // 
             // btnCancelar
             // 
@@ -263,7 +265,7 @@
             btnExcluir.Location = new Point(15, 11);
             btnExcluir.Name = "btnExcluir";
             btnExcluir.Size = new Size(90, 31);
-            btnExcluir.TabIndex = 4;
+            btnExcluir.TabIndex = 1;
             btnExcluir.Text = "&Excluir";
             btnExcluir.UseVisualStyleBackColor = true;
             btnExcluir.Click += btnExcluir_Click;
@@ -287,7 +289,7 @@
             txtEmail.Location = new Point(51, 123);
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(429, 23);
-            txtEmail.TabIndex = 3;
+            txtEmail.TabIndex = 2;
             // 
             // lblEmail
             // 
@@ -296,7 +298,7 @@
             lblEmail.Location = new Point(51, 105);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(41, 15);
-            lblEmail.TabIndex = 2;
+            lblEmail.TabIndex = 0;
             lblEmail.Text = "E-mail";
             // 
             // txtNome
@@ -316,6 +318,41 @@
             lblNome.Size = new Size(40, 15);
             lblNome.TabIndex = 0;
             lblNome.Text = "Nome";
+            // 
+            // colId
+            // 
+            colId.DataPropertyName = "ID";
+            colId.HeaderText = "ID";
+            colId.Name = "colId";
+            colId.Width = 50;
+            // 
+            // colNome
+            // 
+            colNome.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colNome.DataPropertyName = "Nome";
+            colNome.HeaderText = "Nome";
+            colNome.Name = "colNome";
+            // 
+            // colGenero
+            // 
+            colGenero.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colGenero.DataPropertyName = "Genero";
+            colGenero.HeaderText = "Genero";
+            colGenero.Name = "colGenero";
+            // 
+            // colEstadoCivil
+            // 
+            colEstadoCivil.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEstadoCivil.DataPropertyName = "EstadoCivil";
+            colEstadoCivil.HeaderText = "EstadoCivil";
+            colEstadoCivil.Name = "colEstadoCivil";
+            // 
+            // colEmail
+            // 
+            colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEmail.DataPropertyName = "Email";
+            colEmail.HeaderText = "E-mail";
+            colEmail.Name = "colEmail";
             // 
             // ClienteForm
             // 
@@ -362,10 +399,14 @@
         private Panel pnlAcoes;
         private Panel pnlPequisar;
         private Panel pnlFerramentas;
-        private DataGridViewTextBoxColumn colId;
-        private DataGridViewTextBoxColumn colNome;
-        private DataGridViewTextBoxColumn colEmail;
         private Label lblGenero;
         private ComboBox cmbGenero;
+        private Label lblEstadoCivil;
+        private ComboBox cmbEstadoCivil;
+        private DataGridViewTextBoxColumn colId;
+        private DataGridViewTextBoxColumn colNome;
+        private DataGridViewTextBoxColumn colGenero;
+        private DataGridViewTextBoxColumn colEstadoCivil;
+        private DataGridViewTextBoxColumn colEmail;
     }
 }

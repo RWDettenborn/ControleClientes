@@ -33,6 +33,12 @@ namespace ControleClientes.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("EstadoCivil")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Genero")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("text");
