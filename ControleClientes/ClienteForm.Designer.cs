@@ -28,10 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             label1 = new Label();
             tcCliente = new TabControl();
             tpClienteConsulta = new TabPage();
             GridVisualizar = new DataGridView();
+            colId = new DataGridViewTextBoxColumn();
+            colNome = new DataGridViewTextBoxColumn();
+            colEstadoCivil = new DataGridViewTextBoxColumn();
+            colCEP = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
+            inicialBindingSource = new BindingSource(components);
             pnlAcoes = new Panel();
             btnNovo = new Button();
             btnVisualisar = new Button();
@@ -39,6 +46,21 @@
             btnPesquisar = new Button();
             txtPesquisar = new TextBox();
             tpClienteCadastro = new TabPage();
+            lblUF = new Label();
+            lblCidade = new Label();
+            lblBairro = new Label();
+            lblComplemento = new Label();
+            lblNumero = new Label();
+            lblLogradouro = new Label();
+            cmbCidade = new ComboBox();
+            txtUf = new TextBox();
+            txtBairro = new TextBox();
+            txtComplemento = new TextBox();
+            txtNumero = new TextBox();
+            txtLogradouro = new TextBox();
+            btnBuscarCep = new Button();
+            txtCEP = new MaskedTextBox();
+            lblCEP = new Label();
             lblEstadoCivil = new Label();
             cmbEstadoCivil = new ComboBox();
             lblGenero = new Label();
@@ -51,18 +73,16 @@
             lblEmail = new Label();
             txtNome = new TextBox();
             lblNome = new Label();
-            colId = new DataGridViewTextBoxColumn();
-            colNome = new DataGridViewTextBoxColumn();
-            colGenero = new DataGridViewTextBoxColumn();
-            colEstadoCivil = new DataGridViewTextBoxColumn();
-            colEmail = new DataGridViewTextBoxColumn();
+            cEPBindingSource = new BindingSource(components);
             tcCliente.SuspendLayout();
             tpClienteConsulta.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)GridVisualizar).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)inicialBindingSource).BeginInit();
             pnlAcoes.SuspendLayout();
             pnlPequisar.SuspendLayout();
             tpClienteCadastro.SuspendLayout();
             pnlFerramentas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)cEPBindingSource).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -103,12 +123,51 @@
             GridVisualizar.AllowUserToAddRows = false;
             GridVisualizar.AllowUserToOrderColumns = true;
             GridVisualizar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            GridVisualizar.Columns.AddRange(new DataGridViewColumn[] { colId, colNome, colGenero, colEstadoCivil, colEmail });
+            GridVisualizar.Columns.AddRange(new DataGridViewColumn[] { colId, colNome, colEstadoCivil, colCEP, colEmail });
             GridVisualizar.Dock = DockStyle.Fill;
             GridVisualizar.Location = new Point(3, 35);
             GridVisualizar.Name = "GridVisualizar";
             GridVisualizar.Size = new Size(652, 287);
             GridVisualizar.TabIndex = 1;
+            // 
+            // colId
+            // 
+            colId.DataPropertyName = "ID";
+            colId.HeaderText = "ID";
+            colId.Name = "colId";
+            colId.Width = 50;
+            // 
+            // colNome
+            // 
+            colNome.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colNome.DataPropertyName = "Nome";
+            colNome.HeaderText = "Nome";
+            colNome.Name = "colNome";
+            // 
+            // colEstadoCivil
+            // 
+            colEstadoCivil.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEstadoCivil.DataPropertyName = "EstadoCivil";
+            colEstadoCivil.HeaderText = "EstadoCivil";
+            colEstadoCivil.Name = "colEstadoCivil";
+            // 
+            // colCEP
+            // 
+            colCEP.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colCEP.DataPropertyName = "CEP";
+            colCEP.HeaderText = "CEP";
+            colCEP.Name = "colCEP";
+            // 
+            // colEmail
+            // 
+            colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colEmail.DataPropertyName = "Email";
+            colEmail.HeaderText = "E-mail";
+            colEmail.Name = "colEmail";
+            // 
+            // inicialBindingSource
+            // 
+            inicialBindingSource.DataSource = typeof(Migrations.Inicial);
             // 
             // pnlAcoes
             // 
@@ -183,6 +242,21 @@
             // 
             // tpClienteCadastro
             // 
+            tpClienteCadastro.Controls.Add(lblUF);
+            tpClienteCadastro.Controls.Add(lblCidade);
+            tpClienteCadastro.Controls.Add(lblBairro);
+            tpClienteCadastro.Controls.Add(lblComplemento);
+            tpClienteCadastro.Controls.Add(lblNumero);
+            tpClienteCadastro.Controls.Add(lblLogradouro);
+            tpClienteCadastro.Controls.Add(cmbCidade);
+            tpClienteCadastro.Controls.Add(txtUf);
+            tpClienteCadastro.Controls.Add(txtBairro);
+            tpClienteCadastro.Controls.Add(txtComplemento);
+            tpClienteCadastro.Controls.Add(txtNumero);
+            tpClienteCadastro.Controls.Add(txtLogradouro);
+            tpClienteCadastro.Controls.Add(btnBuscarCep);
+            tpClienteCadastro.Controls.Add(txtCEP);
+            tpClienteCadastro.Controls.Add(lblCEP);
             tpClienteCadastro.Controls.Add(lblEstadoCivil);
             tpClienteCadastro.Controls.Add(cmbEstadoCivil);
             tpClienteCadastro.Controls.Add(lblGenero);
@@ -200,19 +274,143 @@
             tpClienteCadastro.Text = "Cadastro";
             tpClienteCadastro.UseVisualStyleBackColor = true;
             // 
+            // lblUF
+            // 
+            lblUF.AutoSize = true;
+            lblUF.Location = new Point(584, 211);
+            lblUF.Name = "lblUF";
+            lblUF.Size = new Size(21, 15);
+            lblUF.TabIndex = 0;
+            lblUF.Text = "UF";
+            // 
+            // lblCidade
+            // 
+            lblCidade.AutoSize = true;
+            lblCidade.Location = new Point(388, 211);
+            lblCidade.Name = "lblCidade";
+            lblCidade.Size = new Size(44, 15);
+            lblCidade.TabIndex = 0;
+            lblCidade.Text = "Cidade";
+            // 
+            // lblBairro
+            // 
+            lblBairro.AutoSize = true;
+            lblBairro.Location = new Point(189, 211);
+            lblBairro.Name = "lblBairro";
+            lblBairro.Size = new Size(38, 15);
+            lblBairro.TabIndex = 0;
+            lblBairro.Text = "Bairro";
+            // 
+            // lblComplemento
+            // 
+            lblComplemento.AutoSize = true;
+            lblComplemento.Location = new Point(31, 211);
+            lblComplemento.Name = "lblComplemento";
+            lblComplemento.Size = new Size(84, 15);
+            lblComplemento.TabIndex = 0;
+            lblComplemento.Text = "Complemento";
+            // 
+            // lblNumero
+            // 
+            lblNumero.AutoSize = true;
+            lblNumero.Location = new Point(551, 150);
+            lblNumero.Name = "lblNumero";
+            lblNumero.Size = new Size(51, 15);
+            lblNumero.TabIndex = 0;
+            lblNumero.Text = "Número";
+            // 
+            // lblLogradouro
+            // 
+            lblLogradouro.AutoSize = true;
+            lblLogradouro.Location = new Point(200, 150);
+            lblLogradouro.Name = "lblLogradouro";
+            lblLogradouro.Size = new Size(69, 15);
+            lblLogradouro.TabIndex = 0;
+            lblLogradouro.Text = "Logradouro";
+            // 
+            // cmbCidade
+            // 
+            cmbCidade.FormattingEnabled = true;
+            cmbCidade.Location = new Point(388, 229);
+            cmbCidade.Name = "cmbCidade";
+            cmbCidade.Size = new Size(190, 23);
+            cmbCidade.TabIndex = 11;
+            // 
+            // txtUf
+            // 
+            txtUf.Location = new Point(584, 229);
+            txtUf.Name = "txtUf";
+            txtUf.Size = new Size(37, 23);
+            txtUf.TabIndex = 12;
+            // 
+            // txtBairro
+            // 
+            txtBairro.Location = new Point(189, 229);
+            txtBairro.Name = "txtBairro";
+            txtBairro.Size = new Size(193, 23);
+            txtBairro.TabIndex = 10;
+            // 
+            // txtComplemento
+            // 
+            txtComplemento.Location = new Point(31, 229);
+            txtComplemento.Name = "txtComplemento";
+            txtComplemento.Size = new Size(152, 23);
+            txtComplemento.TabIndex = 9;
+            // 
+            // txtNumero
+            // 
+            txtNumero.Location = new Point(551, 167);
+            txtNumero.Name = "txtNumero";
+            txtNumero.Size = new Size(70, 23);
+            txtNumero.TabIndex = 8;
+            // 
+            // txtLogradouro
+            // 
+            txtLogradouro.Location = new Point(200, 167);
+            txtLogradouro.Name = "txtLogradouro";
+            txtLogradouro.Size = new Size(328, 23);
+            txtLogradouro.TabIndex = 7;
+            // 
+            // btnBuscarCep
+            // 
+            btnBuscarCep.Location = new Point(124, 167);
+            btnBuscarCep.Name = "btnBuscarCep";
+            btnBuscarCep.Size = new Size(59, 23);
+            btnBuscarCep.TabIndex = 6;
+            btnBuscarCep.Text = "Buscar";
+            btnBuscarCep.UseVisualStyleBackColor = true;
+            btnBuscarCep.Click += btnBuscarCep_Click;
+            // 
+            // txtCEP
+            // 
+            txtCEP.Location = new Point(31, 168);
+            txtCEP.Mask = "00000-000";
+            txtCEP.Name = "txtCEP";
+            txtCEP.Size = new Size(87, 23);
+            txtCEP.TabIndex = 5;
+            // 
+            // lblCEP
+            // 
+            lblCEP.AutoSize = true;
+            lblCEP.Location = new Point(31, 150);
+            lblCEP.Name = "lblCEP";
+            lblCEP.Size = new Size(28, 15);
+            lblCEP.TabIndex = 0;
+            lblCEP.Text = "CEP";
+            // 
             // lblEstadoCivil
             // 
             lblEstadoCivil.AutoSize = true;
-            lblEstadoCivil.Location = new Point(51, 219);
+            lblEstadoCivil.Location = new Point(499, 92);
             lblEstadoCivil.Name = "lblEstadoCivil";
             lblEstadoCivil.Size = new Size(68, 15);
-            lblEstadoCivil.TabIndex = 5;
+            lblEstadoCivil.TabIndex = 0;
             lblEstadoCivil.Text = "Estado Civil";
             // 
             // cmbEstadoCivil
             // 
             cmbEstadoCivil.FormattingEnabled = true;
-            cmbEstadoCivil.Location = new Point(52, 237);
+            cmbEstadoCivil.Location = new Point(500, 110);
             cmbEstadoCivil.Name = "cmbEstadoCivil";
             cmbEstadoCivil.Size = new Size(121, 23);
             cmbEstadoCivil.TabIndex = 4;
@@ -220,7 +418,7 @@
             // lblGenero
             // 
             lblGenero.AutoSize = true;
-            lblGenero.Location = new Point(51, 159);
+            lblGenero.Location = new Point(500, 31);
             lblGenero.Name = "lblGenero";
             lblGenero.Size = new Size(45, 15);
             lblGenero.TabIndex = 0;
@@ -229,7 +427,7 @@
             // cmbGenero
             // 
             cmbGenero.FormattingEnabled = true;
-            cmbGenero.Location = new Point(51, 177);
+            cmbGenero.Location = new Point(500, 49);
             cmbGenero.Name = "cmbGenero";
             cmbGenero.Size = new Size(121, 23);
             cmbGenero.TabIndex = 3;
@@ -286,7 +484,7 @@
             // txtEmail
             // 
             txtEmail.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            txtEmail.Location = new Point(51, 123);
+            txtEmail.Location = new Point(31, 110);
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(429, 23);
             txtEmail.TabIndex = 2;
@@ -295,7 +493,7 @@
             // 
             lblEmail.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             lblEmail.AutoSize = true;
-            lblEmail.Location = new Point(51, 105);
+            lblEmail.Location = new Point(31, 92);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(41, 15);
             lblEmail.TabIndex = 0;
@@ -304,7 +502,7 @@
             // txtNome
             // 
             txtNome.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            txtNome.Location = new Point(51, 62);
+            txtNome.Location = new Point(31, 49);
             txtNome.Name = "txtNome";
             txtNome.Size = new Size(429, 23);
             txtNome.TabIndex = 1;
@@ -313,46 +511,15 @@
             // 
             lblNome.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             lblNome.AutoSize = true;
-            lblNome.Location = new Point(51, 44);
+            lblNome.Location = new Point(31, 31);
             lblNome.Name = "lblNome";
             lblNome.Size = new Size(40, 15);
             lblNome.TabIndex = 0;
             lblNome.Text = "Nome";
             // 
-            // colId
+            // cEPBindingSource
             // 
-            colId.DataPropertyName = "ID";
-            colId.HeaderText = "ID";
-            colId.Name = "colId";
-            colId.Width = 50;
-            // 
-            // colNome
-            // 
-            colNome.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colNome.DataPropertyName = "Nome";
-            colNome.HeaderText = "Nome";
-            colNome.Name = "colNome";
-            // 
-            // colGenero
-            // 
-            colGenero.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colGenero.DataPropertyName = "Genero";
-            colGenero.HeaderText = "Genero";
-            colGenero.Name = "colGenero";
-            // 
-            // colEstadoCivil
-            // 
-            colEstadoCivil.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colEstadoCivil.DataPropertyName = "EstadoCivil";
-            colEstadoCivil.HeaderText = "EstadoCivil";
-            colEstadoCivil.Name = "colEstadoCivil";
-            // 
-            // colEmail
-            // 
-            colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            colEmail.DataPropertyName = "Email";
-            colEmail.HeaderText = "E-mail";
-            colEmail.Name = "colEmail";
+            cEPBindingSource.DataSource = typeof(Migrations.CEP);
             // 
             // ClienteForm
             // 
@@ -367,12 +534,14 @@
             tcCliente.ResumeLayout(false);
             tpClienteConsulta.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)GridVisualizar).EndInit();
+            ((System.ComponentModel.ISupportInitialize)inicialBindingSource).EndInit();
             pnlAcoes.ResumeLayout(false);
             pnlPequisar.ResumeLayout(false);
             pnlPequisar.PerformLayout();
             tpClienteCadastro.ResumeLayout(false);
             tpClienteCadastro.PerformLayout();
             pnlFerramentas.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)cEPBindingSource).EndInit();
             ResumeLayout(false);
         }
 
@@ -405,8 +574,25 @@
         private ComboBox cmbEstadoCivil;
         private DataGridViewTextBoxColumn colId;
         private DataGridViewTextBoxColumn colNome;
-        private DataGridViewTextBoxColumn colGenero;
         private DataGridViewTextBoxColumn colEstadoCivil;
+        private DataGridViewTextBoxColumn colCEP;
         private DataGridViewTextBoxColumn colEmail;
+        private Label lblCEP;
+        private MaskedTextBox txtCEP;
+        private TextBox txtLogradouro;
+        private Button btnBuscarCep;
+        private Label lblUF;
+        private Label lblCidade;
+        private Label lblBairro;
+        private Label lblComplemento;
+        private Label lblNumero;
+        private Label lblLogradouro;
+        private ComboBox cmbCidade;
+        private TextBox txtUf;
+        private TextBox txtBairro;
+        private TextBox txtComplemento;
+        private TextBox txtNumero;
+        private BindingSource inicialBindingSource;
+        private BindingSource cEPBindingSource;
     }
 }

@@ -6,6 +6,7 @@ using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.ListView;
@@ -38,7 +39,7 @@ namespace ControleClientes
             cmbGenero.DataSource = itemGenero;
             cmbGenero.ValueMember = "Valor";
             cmbGenero.DisplayMember = "Descricao";
-           // cmbGenero.SelectedIndex = -1;
+            // cmbGenero.SelectedIndex = -1;
         }
         private void CarregarEstadoCivil()
         {
@@ -54,12 +55,15 @@ namespace ControleClientes
             CarregarEstadoCivil();
 
 
+
             _repository = new ClienteRepository();
             AtualizarGrid();
         }
         private void AtualizarGrid()
         {
             var clientes = _repository.ListarTodos();
+            //quero que a grid liste apenas id, nome , email, genero, estado civil e cep
+
             GridVisualizar.DataSource = clientes;
         }
         private void LimparCampos()
@@ -68,8 +72,31 @@ namespace ControleClientes
             txtEmail.Clear();
             cmbGenero.SelectedIndex = -1;
             cmbEstadoCivil.SelectedIndex = -1;
+            txtCEP.Clear();
             editingId = null;
+            txtComplemento.Clear();
+            txtLogradouro.Clear();
+            txtBairro.Clear();
+            cmbCidade.Text = string.Empty;
+            txtUf.Clear();
+            txtNumero.Clear();
             GridVisualizar.ClearSelection();
+        }
+        //
+        private async Task<Endereco> BuscarCepAsync(string cep)
+        {
+            string url = $"https://viacep.com.br/ws/{cep}/json/";
+            using (HttpClient client = new HttpClient())
+            {
+                HttpResponseMessage response = await client.GetAsync(url);
+                if (response.IsSuccessStatusCode)
+                {
+                    string responseBody = await response.Content.ReadAsStringAsync();
+                    return JsonSerializer.Deserialize<Endereco>(responseBody);
+                }
+                else
+                    throw new Exception($"Consultando o CEP. Código de status: {response.StatusCode}");
+            }
         }
 
         //Tabe Cliente Consulta
@@ -95,6 +122,7 @@ namespace ControleClientes
             var cliente = (Cliente)GridVisualizar.SelectedRows[0].DataBoundItem;
             txtNome.Text = cliente.Nome;
             txtEmail.Text = cliente.Email;
+            txtCEP.Text = cliente.CEP;
             editingId = cliente.Id;
             cmbGenero.SelectedItem = itemGenero.FirstOrDefault(g => g.Valor == cliente.Genero);
             cmbEstadoCivil.SelectedItem = itemEstadoCivil.FirstOrDefault(ec => ec.Valor == cliente.EstadoCivil);
@@ -131,8 +159,15 @@ namespace ControleClientes
                     var clienteExistente = _repository.ObterPorId(editingId.Value);
                     if (clienteExistente != null)
                     {
-                        txtNome.Text = clienteExistente.Nome;
-                        txtEmail.Text = clienteExistente.Email;
+                        clienteExistente.Nome = txtCEP.Text;
+                        clienteExistente.Email = txtCEP.Text;
+                        clienteExistente.CEP = txtCEP.Text;
+                        clienteExistente.Logradouro = txtLogradouro.Text;
+                        clienteExistente.Bairro = txtBairro.Text;
+                        clienteExistente.Complemento = txtComplemento.Text;
+                        clienteExistente.Cidade = cmbCidade.Text;
+                        clienteExistente.Uf = txtUf.Text;
+                        clienteExistente.Numero = txtNumero.Text;
                         cmbGenero.SelectedItem = itemGenero.FirstOrDefault(g => g.Valor == clienteExistente.Genero);
                         cmbEstadoCivil.SelectedItem = itemEstadoCivil.FirstOrDefault(ec => ec.Valor == clienteExistente.EstadoCivil);
                     }
@@ -148,8 +183,16 @@ namespace ControleClientes
                 {
                     Nome = txtNome.Text.Trim(),
                     Email = txtEmail.Text.Trim(),
+                    CEP = txtCEP.Text.Trim(),
+                    Bairro = txtBairro.Text.Trim(),
+                    Logradouro = txtLogradouro.Text.Trim(),
+                    Complemento = txtComplemento.Text.Trim(),
+                    Cidade = cmbCidade.Text.Trim(),
+                    Uf = txtUf.Text.Trim(),
+                    Numero = txtNumero.Text.Trim(),
                     Genero = genero.Valor,
                     EstadoCivil = estadoCivil.Valor
+
                 };
                 if (editingId == null)
                     _repository.Adicionar(cliente);
@@ -158,13 +201,47 @@ namespace ControleClientes
                     cliente.Id = editingId.Value;
                     _repository.Atualizar(cliente);
                 }
-            
+
                 LimparCampos();
                 AtualizarGrid();
                 tcCliente.SelectTab(tpClienteConsulta);
 
             }
-             
+
+
+        }
+
+        private async void btnBuscarCep_Click(object sender, EventArgs e)
+        {
+            string cep = txtCEP.Text.Trim();
+            if (string.IsNullOrEmpty(cep))
+            {
+                MessageBox.Show("Por favor, insira um CEP válido.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            try
+            {
+                Endereco endereco = await BuscarCepAsync(cep);
+                txtCEP.Text = endereco.CEP;
+                txtLogradouro.Text = endereco.Logradouro;
+                txtBairro.Text = endereco.Bairro;
+                cmbCidade.Text = endereco.Localidade;
+                txtComplemento.Text = endereco.Complemento;
+                txtUf.Text = endereco.Uf;
+                txtNumero.Text = endereco.Numero;
+            }
+            catch (HttpRequestException ex)
+            {
+                MessageBox.Show($"Erro na requisição HTTP: {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (JsonException ex)
+            {
+                MessageBox.Show($"Desserializando o JSON: {ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
 

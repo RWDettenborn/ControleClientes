@@ -35,6 +35,13 @@ namespace ControleClientes
                 clienteExistente.Email = cliente.Email;
                 clienteExistente.Genero = cliente.Genero;
                 clienteExistente.EstadoCivil = cliente.EstadoCivil;
+                clienteExistente.CEP = cliente.CEP;
+                clienteExistente.Logradouro = cliente.Logradouro;
+                clienteExistente.Complemento = cliente.Complemento;
+                clienteExistente.Bairro = cliente.Bairro;
+                clienteExistente.Cidade = cliente.Cidade;
+                clienteExistente.Uf = cliente.Uf;
+                clienteExistente.Numero = cliente.Numero;
                 _context.SaveChanges();
             }
         }
