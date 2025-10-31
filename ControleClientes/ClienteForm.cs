@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ControleClientes.Migrations;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -54,17 +55,57 @@ namespace ControleClientes
             CarregarGeneros();
             CarregarEstadoCivil();
 
-
-
             _repository = new ClienteRepository();
+
+            ConfigurarGrid();
+
             AtualizarGrid();
+        }
+        private void ConfigurarGrid()
+        {
+            GridVisualizar.AutoGenerateColumns = false;
+            GridVisualizar.Columns.Clear();
+            GridVisualizar.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Id",
+                HeaderText = "ID",
+                Width = 50,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+            GridVisualizar.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Nome",
+                HeaderText = "Nome",
+                Width = 122,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+            GridVisualizar.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "EstadoCivil",
+                HeaderText = "Estado Civil",
+                Width = 80,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+            GridVisualizar.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "CEP",
+                HeaderText = "CEP",
+                Width = 20,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
+            GridVisualizar.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                DataPropertyName = "Email",
+                HeaderText = "Email",
+                Width = 150,
+                AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
+            });
         }
         private void AtualizarGrid()
         {
             var clientes = _repository.ListarTodos();
-            //quero que a grid liste apenas id, nome , email, genero, estado civil e cep
-
             GridVisualizar.DataSource = clientes;
+
         }
         private void LimparCampos()
         {

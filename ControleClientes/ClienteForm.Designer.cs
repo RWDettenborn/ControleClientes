@@ -38,7 +38,6 @@
             colEstadoCivil = new DataGridViewTextBoxColumn();
             colCEP = new DataGridViewTextBoxColumn();
             colEmail = new DataGridViewTextBoxColumn();
-            inicialBindingSource = new BindingSource(components);
             pnlAcoes = new Panel();
             btnNovo = new Button();
             btnVisualisar = new Button();
@@ -73,15 +72,16 @@
             lblEmail = new Label();
             txtNome = new TextBox();
             lblNome = new Label();
+            inicialBindingSource = new BindingSource(components);
             cEPBindingSource = new BindingSource(components);
             tcCliente.SuspendLayout();
             tpClienteConsulta.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)GridVisualizar).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)inicialBindingSource).BeginInit();
             pnlAcoes.SuspendLayout();
             pnlPequisar.SuspendLayout();
             tpClienteCadastro.SuspendLayout();
             pnlFerramentas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)inicialBindingSource).BeginInit();
             ((System.ComponentModel.ISupportInitialize)cEPBindingSource).BeginInit();
             SuspendLayout();
             // 
@@ -121,7 +121,6 @@
             // GridVisualizar
             // 
             GridVisualizar.AllowUserToAddRows = false;
-            GridVisualizar.AllowUserToOrderColumns = true;
             GridVisualizar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             GridVisualizar.Columns.AddRange(new DataGridViewColumn[] { colId, colNome, colEstadoCivil, colCEP, colEmail });
             GridVisualizar.Dock = DockStyle.Fill;
@@ -132,10 +131,10 @@
             // 
             // colId
             // 
+            colId.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             colId.DataPropertyName = "ID";
             colId.HeaderText = "ID";
             colId.Name = "colId";
-            colId.Width = 50;
             // 
             // colNome
             // 
@@ -164,10 +163,6 @@
             colEmail.DataPropertyName = "Email";
             colEmail.HeaderText = "E-mail";
             colEmail.Name = "colEmail";
-            // 
-            // inicialBindingSource
-            // 
-            inicialBindingSource.DataSource = typeof(Migrations.Inicial);
             // 
             // pnlAcoes
             // 
@@ -517,6 +512,10 @@
             lblNome.TabIndex = 0;
             lblNome.Text = "Nome";
             // 
+            // inicialBindingSource
+            // 
+            inicialBindingSource.DataSource = typeof(Migrations.Inicial);
+            // 
             // cEPBindingSource
             // 
             cEPBindingSource.DataSource = typeof(Migrations.CEP);
@@ -534,13 +533,13 @@
             tcCliente.ResumeLayout(false);
             tpClienteConsulta.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)GridVisualizar).EndInit();
-            ((System.ComponentModel.ISupportInitialize)inicialBindingSource).EndInit();
             pnlAcoes.ResumeLayout(false);
             pnlPequisar.ResumeLayout(false);
             pnlPequisar.PerformLayout();
             tpClienteCadastro.ResumeLayout(false);
             tpClienteCadastro.PerformLayout();
             pnlFerramentas.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)inicialBindingSource).EndInit();
             ((System.ComponentModel.ISupportInitialize)cEPBindingSource).EndInit();
             ResumeLayout(false);
         }
@@ -572,11 +571,6 @@
         private ComboBox cmbGenero;
         private Label lblEstadoCivil;
         private ComboBox cmbEstadoCivil;
-        private DataGridViewTextBoxColumn colId;
-        private DataGridViewTextBoxColumn colNome;
-        private DataGridViewTextBoxColumn colEstadoCivil;
-        private DataGridViewTextBoxColumn colCEP;
-        private DataGridViewTextBoxColumn colEmail;
         private Label lblCEP;
         private MaskedTextBox txtCEP;
         private TextBox txtLogradouro;
@@ -594,5 +588,10 @@
         private TextBox txtNumero;
         private BindingSource inicialBindingSource;
         private BindingSource cEPBindingSource;
+        private DataGridViewTextBoxColumn colId;
+        private DataGridViewTextBoxColumn colNome;
+        private DataGridViewTextBoxColumn colEstadoCivil;
+        private DataGridViewTextBoxColumn colCEP;
+        private DataGridViewTextBoxColumn colEmail;
     }
 }

@@ -20,7 +20,9 @@ namespace ControleClientes
         }
         public List<Cliente> ListarTodos()
         {
+
             return _context.Clientes.ToList();
+
         }
         public Cliente ObterPorId(int id)
         {
