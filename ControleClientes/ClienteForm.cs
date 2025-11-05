@@ -213,10 +213,7 @@ namespace ControleClientes
                         cmbEstadoCivil.SelectedItem = itemEstadoCivil.FirstOrDefault(ec => ec.Valor == clienteExistente.EstadoCivil);
                     }
                 }
-                /*else
-                {
-                    LimparCampos();
-                }*/
+               
                 ItemGenero genero = (ItemGenero)cmbGenero.SelectedItem;
                 ItemEstadoCivil estadoCivil = (ItemEstadoCivil)cmbEstadoCivil.SelectedItem;
 
