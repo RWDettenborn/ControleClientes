@@ -32,12 +32,13 @@
             cmbUfCidade = new ComboBox();
             cmbCidade = new Label();
             lblUfCidade = new Label();
+            btnCadastroCidade = new Button();
             SuspendLayout();
             // 
             // cmbNomeCidade
             // 
             cmbNomeCidade.FormattingEnabled = true;
-            cmbNomeCidade.Location = new Point(42, 123);
+            cmbNomeCidade.Location = new Point(52, 84);
             cmbNomeCidade.Name = "cmbNomeCidade";
             cmbNomeCidade.Size = new Size(207, 23);
             cmbNomeCidade.TabIndex = 0;
@@ -45,7 +46,7 @@
             // cmbUfCidade
             // 
             cmbUfCidade.FormattingEnabled = true;
-            cmbUfCidade.Location = new Point(42, 217);
+            cmbUfCidade.Location = new Point(52, 160);
             cmbUfCidade.Name = "cmbUfCidade";
             cmbUfCidade.Size = new Size(80, 23);
             cmbUfCidade.TabIndex = 1;
@@ -53,7 +54,7 @@
             // cmbCidade
             // 
             cmbCidade.AutoSize = true;
-            cmbCidade.Location = new Point(42, 93);
+            cmbCidade.Location = new Point(52, 66);
             cmbCidade.Name = "cmbCidade";
             cmbCidade.Size = new Size(80, 15);
             cmbCidade.TabIndex = 2;
@@ -62,17 +63,31 @@
             // lblUfCidade
             // 
             lblUfCidade.AutoSize = true;
-            lblUfCidade.Location = new Point(42, 188);
+            lblUfCidade.Location = new Point(52, 142);
             lblUfCidade.Name = "lblUfCidade";
             lblUfCidade.Size = new Size(21, 15);
             lblUfCidade.TabIndex = 3;
             lblUfCidade.Text = "UF";
             // 
+            // btnCadastroCidade
+            // 
+            btnCadastroCidade.Image = Properties.Resources.diskette;
+            btnCadastroCidade.ImageAlign = ContentAlignment.MiddleLeft;
+            btnCadastroCidade.Location = new Point(211, 257);
+            btnCadastroCidade.Name = "btnCadastroCidade";
+            btnCadastroCidade.Size = new Size(82, 23);
+            btnCadastroCidade.TabIndex = 4;
+            btnCadastroCidade.Text = "Cadastrar";
+            btnCadastroCidade.TextAlign = ContentAlignment.MiddleRight;
+            btnCadastroCidade.UseVisualStyleBackColor = true;
+            btnCadastroCidade.Click += btnCadastroCidade_Click;
+            // 
             // CadastroCidade
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(294, 450);
+            ClientSize = new Size(305, 292);
+            Controls.Add(btnCadastroCidade);
             Controls.Add(lblUfCidade);
             Controls.Add(cmbCidade);
             Controls.Add(cmbUfCidade);
@@ -89,5 +104,6 @@
         private ComboBox cmbUfCidade;
         private Label cmbCidade;
         private Label lblUfCidade;
+        private Button btnCadastroCidade;
     }
 }

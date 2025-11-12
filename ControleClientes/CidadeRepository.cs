@@ -6,53 +6,43 @@ using System.Threading.Tasks;
 
 namespace ControleClientes
 {
-    class CidadeRepository
+    public class CidadeRepository
     {
         private readonly AppDbContext _context;
         public CidadeRepository()
         {
             _context = new AppDbContext();
         }
-        public void Adicionar(Cliente cliente)
+        public void Adicionar(Cidade cidade)
         {
-            _context.Clientes.Add(cliente);
+            _context.Cidades.Add(cidade);
             _context.SaveChanges();
         }
-        public List<Cliente> ListarTodos()
+        public List<Cidade> ListarTodos()
         {
-
-            return _context.Clientes.ToList();
-
+            return _context.Cidades.ToList();
         }
-        public Cliente ObterPorId(int id)
+        public IEnumerable<Cidade> ObterPorNome(string nome)
         {
-            return _context.Clientes.Find(id);
+            return _context.Cidades
+                .Where(c => c.Nome.ToLower().Contains(nome.ToLower()))
+                .ToList();
         }
-        public void Atualizar(Cliente cliente)
+        public Cidade ObterPorId(int id)
         {
-            Cliente clienteExistente = ObterPorId(cliente.Id);
-            if (clienteExistente != null)
-            {
-                clienteExistente.Nome = cliente.Nome;
-                clienteExistente.Email = cliente.Email;
-                clienteExistente.Genero = cliente.Genero;
-                clienteExistente.EstadoCivil = cliente.EstadoCivil;
-                clienteExistente.CEP = cliente.CEP;
-                clienteExistente.Logradouro = cliente.Logradouro;
-                clienteExistente.Complemento = cliente.Complemento;
-                clienteExistente.Bairro = cliente.Bairro;
-                clienteExistente.Cidade = cliente.Cidade;
-                clienteExistente.Uf = cliente.Uf;
-                clienteExistente.Numero = cliente.Numero;
-                _context.SaveChanges();
-            }
+            return _context.Cidades.Find(id);
+        }
+        public void Atualizar(Cidade cidade)
+        {
+            _context.Cidades.Update(cidade);
+            _context.SaveChanges();
         }
         public void Remover(int id)
         {
-            var cliente = _context.Clientes.Find(id);
-            if (cliente != null)
+            var cidade = ObterPorId(id);
+            if (cidade != null)
             {
-                _context.Clientes.Remove(cliente);
+                _context.Cidades.Remove(cidade);
                 _context.SaveChanges();
             }
         }

@@ -20,13 +20,17 @@ namespace ControleClientes
         }
         public List<Cliente> ListarTodos()
         {
-
             return _context.Clientes.ToList();
-
         }
         public Cliente ObterPorId(int id)
         {
             return _context.Clientes.Find(id);
+        }
+        public IEnumerable<Cliente> ObterPorNome(string nome)
+        {
+            return _context.Clientes
+                .Where(c => c.Nome.ToLower().Contains(nome.ToLower()))
+                .ToList();
         }
         public void Atualizar(Cliente cliente)
         {
@@ -41,9 +45,8 @@ namespace ControleClientes
                 clienteExistente.Logradouro = cliente.Logradouro;
                 clienteExistente.Complemento = cliente.Complemento;
                 clienteExistente.Bairro = cliente.Bairro;
-                clienteExistente.Cidade = cliente.Cidade;
-                clienteExistente.Uf = cliente.Uf;
                 clienteExistente.Numero = cliente.Numero;
+                clienteExistente.CidadeId = cliente.CidadeId;
                 _context.SaveChanges();
             }
         }
